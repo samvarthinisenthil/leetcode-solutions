@@ -1,7 +1,5 @@
 class Solution:
     def findMissingElements(self, nums: List[int]) -> List[int]:
-        res = []
-        for i in range(min(nums),max(nums)):
-            if i not in nums:
-                res.append(i)
-        return res
+        st=set(nums)
+        mx, mn=max(st), min(st)
+        return [x for x in range(mn, mx + 1) if x not in st]
