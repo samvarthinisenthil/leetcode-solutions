@@ -1,7 +1,7 @@
 class Solution:
     def mostWordsFound(self, sentences: list[str]) -> int:
-        ans =0
+        ans =[]
         for i in sentences:
             words=len(i.split())
-            ans=max(ans,words)
-        return ans
+            ans.append(words)
+        return max(ans)
