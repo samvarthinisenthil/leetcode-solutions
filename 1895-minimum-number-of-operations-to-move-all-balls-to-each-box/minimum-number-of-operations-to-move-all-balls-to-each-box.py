@@ -1,10 +1,10 @@
 class Solution:
     def minOperations(self, boxes: str) -> list[int]:
-        ans=[]
-        for i in range(len(boxes)):
-            moves=0
-            for j in range(len(boxes)):
-                if boxes[j]=='1':
-                    moves+=abs(i-j)
-            ans.append(moves)
-        return ans
+        ls=[]
+        ones=[idx for idx, el in enumerate(boxes) if el=='1']
+        for idx, box in enumerate(boxes):
+            count=0 
+            for el in ones:
+                count+=abs(idx - el)
+            ls.append(count)
+        return ls
